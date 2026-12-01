@@ -95,7 +95,7 @@ export function StoryBuilder({ initialStory, themeType, onBack, onSave }: StoryB
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-muted/30 to-background p-4 md:p-6 pb-24 md:pb-6 pt-28">
+    <div className="min-h-screen bg-gradient-to-b from-background via-muted/30 to-background p-4 md:p-6 pb-24 md:pb-6 pt-28 md:pt-28">
       {/* Header - Responsive for iPad */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <Button variant="ghost" onClick={onBack} className="text-base min-h-[44px] min-w-[44px]">
