@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Story, StoryElement, ThemeType } from '@/types/story';
 import { themes, createEmptyStations } from '@/data/themes';
 import { ImageLibrary } from './ImageLibrary';
@@ -30,6 +30,22 @@ export function StoryBuilder({ initialStory, themeType, onBack, onSave }: StoryB
   // Tryck-pa-bild-sedan-station: pa iPad finns inget HTML5-drag med fingret.
   const [valdBild, setValdBild] = useState<StoryElement | null>(null);
   const reportedDone = useRef(false);
+  const startStations = useRef(stations);
+
+  // A story is finished when it is saved or when every station of the thread has been filled –
+  // whichever comes first; one round_done per round.
+  const reportDone = () => {
+    if (reportedDone.current) return;
+    // The result: how much of the story thread is filled (a picture or text per station).
+    const filled = stations.filter(s => s.element || s.text.trim()).length;
+    report('round_done', Math.round((filled / stations.length) * 100));
+    reportedDone.current = true;
+  };
+
+  useEffect(() => {
+    if (stations === startStations.current) return;
+    if (stations.every(s => s.element || s.text.trim())) reportDone();
+  }, [stations]);
 
   const handleDropOnStation = (stationId: string, element: StoryElement) => {
     setStations(prev => prev.map(s => 
@@ -60,12 +76,7 @@ export function StoryBuilder({ initialStory, themeType, onBack, onSave }: StoryB
       updatedAt: new Date().toISOString(),
     };
     onSave(story);
-    if (!reportedDone.current) {
-      // The result: how much of the story thread is filled (a picture or text per station).
-      const filled = stations.filter(s => s.element || s.text.trim()).length;
-      report('round_done', Math.round((filled / stations.length) * 100));
-      reportedDone.current = true;
-    }
+    reportDone();
     toast.success('Sagan sparad! 🎉');
   };
 
