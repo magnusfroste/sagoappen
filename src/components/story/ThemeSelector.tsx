@@ -15,7 +15,7 @@ export function ThemeSelector({ onSelectTheme, onBack }: ThemeSelectorProps) {
       <Button
         variant="ghost"
         onClick={onBack}
-        className="absolute top-6 left-24 text-lg"
+        className="absolute top-6 left-32 text-lg"
       >
         <ArrowLeft className="w-6 h-6 mr-2" />
         Tillbaka

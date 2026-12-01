@@ -35,7 +35,7 @@ export function StoryPreview({ storyName, stations, theme, onBack, isReadOnly }:
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-muted/30 to-background p-4 md:p-6 pt-24">
+    <div className="min-h-screen bg-gradient-to-b from-background via-muted/30 to-background p-4 md:p-6 pt-28">
       <div className="flex items-center justify-between mb-6">
         <Button variant="ghost" onClick={onBack} className="text-base">
           <ArrowLeft className="w-5 h-5 mr-2" />
