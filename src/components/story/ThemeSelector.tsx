@@ -11,7 +11,8 @@ interface ThemeSelectorProps {
 
 export function ThemeSelector({ onSelectTheme, onBack }: ThemeSelectorProps) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-background via-muted/30 to-background">
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 pt-24 md:pt-6 bg-gradient-to-b from-background via-muted/30 to-background">
+      {/* on a phone the title starts below Skolappar's Kotten home button in the top-left corner (80 × 80 px) */}
       <Button
         variant="ghost"
         onClick={onBack}
