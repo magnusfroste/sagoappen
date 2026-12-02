@@ -158,6 +158,7 @@ export function WelcomeScreen({ stories, onCreateNew, onOpenStory, onDeleteStory
           </a>
           {' '}• Open Sourced
         </p>
+        <p className="mt-1 text-xs">Röst: OmniVoice (k2-fsa, CC BY-NC) · autoversio.ai</p>
       </footer>
 
       {/* Decorative elements - Hidden on small screens */}

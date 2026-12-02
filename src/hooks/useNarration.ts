@@ -23,7 +23,7 @@ async function speak(text: string): Promise<Blob> {
     const response = await fetch(SPEAK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: part, voice: 'nst', speed: 0.9 }),
+      body: JSON.stringify({ text: part, voice: 'omni', speed: 0.9 }),
     });
     if (!response.ok) {
       throw new Error(response.status === 429
@@ -63,7 +63,7 @@ export function useNarration() {
     }
 
     try {
-      // Shipholm reads the text aloud (its own Piper voice, POST /speak) – the app needs no
+      // Shipholm reads the text aloud (its own OmniVoice, POST /speak) – the app needs no
       // server of its own. A long story goes in parts, played as one.
       const audioBlob = await speak(text);
       const audioUrl = URL.createObjectURL(audioBlob);
