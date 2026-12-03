@@ -40,9 +40,16 @@ export function useNarration() {
   const [isLoading, setIsLoading] = useState(false);
   const [currentStationIndex, setCurrentStationIndex] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // A reading that is going on is never cut off: a new one waits until it has ended.
+  // At most 2 wait (the oldest waiting one goes), never the same text twice in a row.
+  // stopNarration() (the stop button, leaving the page) stops and empties the queue.
+  const queueRef = useRef<{ text: string; stationIndex?: number }[]>([]);
+  const currentTextRef = useRef<string | null>(null);
   const { toast } = useToast();
 
   const stopNarration = useCallback(() => {
+    queueRef.current = [];
+    currentTextRef.current = null;
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.src = '';
@@ -53,9 +60,21 @@ export function useNarration() {
   }, []);
 
   const narrateText = useCallback(async (text: string, stationIndex?: number) => {
-    if (isLoading) return;
+    const playing = audioRef.current && !audioRef.current.paused && !audioRef.current.ended;
+    if (isLoading || playing) {
+      const queue = queueRef.current;
+      const last = queue.length ? queue[queue.length - 1].text : currentTextRef.current;
+      if (last !== text) {
+        queue.push({ text, stationIndex });
+        if (queue.length > 2) queue.shift();
+      }
+      return;
+    }
 
+    const waiting = queueRef.current;
     stopNarration();
+    queueRef.current = waiting;
+    currentTextRef.current = text;
     setIsLoading(true);
     
     if (stationIndex !== undefined) {
@@ -74,6 +93,10 @@ export function useNarration() {
         setIsPlaying(false);
         setCurrentStationIndex(null);
         URL.revokeObjectURL(audioUrl);
+        if (audioRef.current === audio) audioRef.current = null;
+        currentTextRef.current = null;
+        const next = queueRef.current.shift();
+        if (next) setTimeout(() => nextRef.current?.(next.text, next.stationIndex), 0);
       };
 
       audio.onerror = () => {
@@ -100,6 +123,9 @@ export function useNarration() {
       setIsLoading(false);
     }
   }, [isLoading, stopNarration, toast]);
+
+  const nextRef = useRef<typeof narrateText | null>(null);
+  nextRef.current = narrateText;
 
   const narrateStory = useCallback(async (storyTexts: { title: string; text: string }[]) => {
     // Combine all story parts into one narration
