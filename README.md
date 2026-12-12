@@ -1,14 +1,25 @@
 # Sagoappen
 
-Sagoappen hjälper barn från förskolan till åk 3 att bygga en egen saga i fyra steg: vem,
-problem, lösning och slut. Barnet väljer ett tema, lägger bilder på varje station, skriver
-text och kan få tips av trollet Trollis.
-
-**Spela:** https://sagoverkstan.skolappar.org · En del av [Skolappar](https://www.skolappar.org) – pedagogiska appar av föräldrar · öppen källkod (MIT)
+Bygg en egen saga i fyra steg: vem, problem, lösning och slut. Dra in bilder, skriv text och få tips av Trollis – allt sker i webbläsaren, utan konto och utan nät.
 
 ![Sagoappen](public/kort.png)
 
-Körs fristående.
+**Spela:** https://sagoappen.skolappar.org · **På Skolappar:** [skolappar.org/app/sagoappen](https://www.skolappar.org/app/sagoappen) · öppen källkod (MIT)
+
+## Om appen
+
+Syftet med assitenten är att inspirera och uppmuntra!
+
+## Läroplanen
+
+Sagoappen följer Lgr22 och tränar det här centrala innehållet:
+
+- **Svenska, åk 1–3 – Läsa och skriva:** Gemensamt och enskilt skrivande. Strategier för att skriva ord, meningar och olika typer av texter med anpassning till deras uppbyggnad och språkliga drag. Skapande av texter där ord och bild samspelar, såväl med som utan digitala verktyg. (SV.1-3.1.3)
+- **Svenska, åk 1–3 – Texter:** Berättande texters budskap, uppbyggnad och innehåll. Hur en berättande text kan organiseras med inledning, händelseförlopp och avslutning samt personbeskrivningar. (SV.1-3.3.2)
+
+## Om Skolappar
+
+Sagoappen är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lpfö 18 för förskolan, Lgr22 för grundskolan), är gratis att använda och är öppen källkod. Sagoappen körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Vad du kan göra
 
@@ -63,35 +74,12 @@ src/
   hooks/useSound.ts           små ljudeffekter med Web Audio
 ```
 
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
 ## Licens
 
-MIT – se [LICENSE](LICENSE).
-
-## Play it
-
-**https://sagoappen.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
-In the catalogue: https://www.skolappar.org/app/c2db2d44-754e-4b37-aeaf-ecb657f861fe
-
-> Bygg en egen saga i fyra steg: vem, problem, lösning och slut. Dra in bilder, skriv text och få tips av Trollis – allt sker i webbläsaren, utan konto och utan nät.
-
-## About Skolappar
-
-[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
-children, made by parents who build apps for their own children with their AI agents. The apps are open
-source: free to play, free to share and free to build on.
-
-## Build your own
-
-Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
-build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
-
-Publish the app wherever you like:
-
-- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
-  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
-  pictures in Skolappar's style and AI of its own.
-- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
-
-## License
-
-MIT – free to use, share and change. See [LICENSE](LICENSE).
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
